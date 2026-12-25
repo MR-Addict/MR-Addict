@@ -34,17 +34,6 @@
 - **[punch-next](https://github.com/MR-Addict/punch-next)** — 给南京工业大学校大学生科协技术开发部做的值班笔记 Next.js 重构。
 - 早期社区作品：[Doc-Share](https://github.com/MR-Addict/Doc-Share)（电子组培训文档）与 [notes](https://github.com/MR-Addict/notes)（个人笔记）。
 
-## AI 编程用量
-
-<p align="center">
-  <a href="https://tokens.ci/zh-CN/u/MR-Addict">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://tokens.ci/api/embed/MR-Addict/svg?template=vitals&amp;theme=dark&amp;color=teal&amp;tokens=compact&amp;cost=compact&amp;rank=percent" />
-      <img width="520" alt="Cael 在 Tokens 的 AI 编程用量" src="https://tokens.ci/api/embed/MR-Addict/svg?template=vitals&amp;theme=light&amp;color=teal&amp;tokens=compact&amp;cost=compact&amp;rank=percent" />
-    </picture>
-  </a>
-</p>
-
 ## GitHub 数据
 
 <p align="center">
