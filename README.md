@@ -48,17 +48,17 @@
 ## GitHub 数据
 
 <p align="center">
-  <img width="880" alt="近三年 GitHub 贡献趋势" src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/charts/contributions.svg" />
+  <img width="880" alt="近三年 GitHub 贡献趋势" src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/refs/heads/build/charts/contributions.svg" />
 </p>
 
 <p align="center">
-  <img width="880" alt="代表项目领域分布" src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/charts/domains.svg" />
+  <img width="880" alt="代表项目领域分布" src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/refs/heads/build/charts/domains.svg" />
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/snake/snake-dark.svg" />
-    <img alt="贪吃蛇吃掉了我的 GitHub 贡献图" src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/snake/snake.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MR-Addict/MR-Addict/refs/heads/build/snake/snake-dark.svg" />
+    <img alt="贪吃蛇吃掉了我的 GitHub 贡献图" src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/refs/heads/build/snake/snake.svg" />
   </picture>
 </p>
 
