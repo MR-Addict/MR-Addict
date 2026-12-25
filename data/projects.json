@@ -1,0 +1,50 @@
+{
+  "title": "代表项目领域分布",
+  "categories": [
+    {
+      "id": "hardware",
+      "name": "软硬一体 / 嵌入式",
+      "tone": "mint",
+      "projects": [
+        { "name": "HomeKit 设备生态", "repo": "homekit-devices" },
+        { "name": "树莓派本地监控", "repo": "pi-cam" },
+        { "name": "乒乓球像素灯板", "repo": "WS2812-LED-Ping-Pong-Board" },
+        { "name": "HomeKit 网络唤醒", "repo": "homekit-wol" },
+        { "name": "HomeKit 台灯", "repo": "homekit-table-lamp" },
+        { "name": "NFC 门锁系统", "repo": "Door-lock-system" },
+        { "name": "物联网月球灯", "repo": "moonlight" },
+        { "name": "Tempora 硬件", "repo": "tempora" },
+        { "name": "Pico OLED 驱动库", "repo": "Pi-Pico-SSD1306-C-Library" }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "系统与开发工具",
+      "tone": "coral",
+      "projects": [
+        { "name": "FeatherOCR 离线识别", "repo": "featherocr" },
+        { "name": "CardLens 证件 OCR SDK", "repo": "cardlens-ocr" },
+        { "name": "AI Meter 额度监控", "repo": "codex-meter" },
+        { "name": "PixShrink 图片压缩", "repo": "pixshrink" },
+        { "name": "Mdbook REPL", "repo": "mdbook-repl" },
+        { "name": "Mdbook Embedify", "repo": "mdbook-embedify" },
+        { "name": "Linux 目录可视化", "repo": "linux-tree-visualizer" },
+        { "name": "Web Serial 控制台", "repo": "rip-web" }
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Web 与创意实验",
+      "tone": "cream",
+      "projects": [
+        { "name": "数字工牌", "repo": "profile-passport" },
+        { "name": "值班笔记", "repo": "punch-next" },
+        { "name": "个人笔记", "repo": "notes" },
+        { "name": "电子组培训文档", "repo": "Doc-Share" },
+        { "name": "网页截图扩展", "repo": "screenshotter" },
+        { "name": "npm 包查看器", "repo": "packages-viewer" },
+        { "name": "小米路由器计算器", "repo": "miwifi" }
+      ]
+    }
+  ]
+}

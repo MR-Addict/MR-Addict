@@ -1,97 +1,71 @@
-<!-- welcome message -->
+# 你好，我是 Cael
 
-# Hi there, my name is Cael.
+> 软件工程师 · 写系统，造硬件，也做让人想多按两下的产品。
 
-<!-- badge -->
-<!-- <div>
-  <a href="https://t.me/owencael" target="_blank">
-    <img height="35" alt="telegram logo" src="https://img.shields.io/static/v1?message=Telegrm&logo=telegram&label=&color=2CA5E0&logoColor=white&labelColor=&style=for-the-badge" />
+📍 南京 · [数字工牌](https://mr-addict.github.io/profile-passport/) · [微境工坊](https://mote.cael.top) · [Email](mailto:MR-Addict@qq.com)
+
+## 最近在折腾
+
+- **离线 OCR**：[featherocr](https://github.com/MR-Addict/featherocr) 把模型塞进单个可执行文件，在没有 Python、GPU 和网络的环境里识别单行英数字。
+- **家庭设备生态**：[homekit-devices](https://github.com/MR-Addict/homekit-devices) 用 ESP32、Go / OpenWrt 服务和配网页，把自制硬件接进 Apple 家庭。
+- **AI 工具与个人作品**：[codex-meter](https://github.com/MR-Addict/codex-meter) 在 macOS 菜单栏看 AI 额度；[数字工牌](https://mr-addict.github.io/profile-passport/) 给自己做了一枚会动、能玩的像素工牌。
+
+## 精选项目
+
+### 系统与开发工具
+
+- **[featherocr](https://github.com/MR-Addict/featherocr)** — 面向 ARM64 的离线单行英数字 OCR，区分大小写、保留前导零，每个可执行文件都内嵌模型，支持 JSON 候选输出。
+- **[cardlens-ocr](https://github.com/MR-Addict/cardlens-ocr)** — 轻量离线证件识别 SDK，共享 C++ 内核（NCNN + PP-OCRv5），覆盖 Web、Node.js、Python、C/C++ 与 HarmonyOS。
+- **[codex-meter](https://github.com/MR-Addict/codex-meter)** — macOS 菜单栏上的 AI Meter，跟踪 Codex、Antigravity、GitHub Copilot 的额度与重置时间，以及 DeepSeek 余额。
+- **[mdbook-repl](https://github.com/MR-Addict/mdbook-repl)** — 在 mdBook 里直接执行 Python、TypeScript、JavaScript 等代码块的 WebAssembly REPL，无需后端。
+- **[mdbook-embedify](https://github.com/MR-Addict/mdbook-embedify)** — Rust 编写的 mdBook 预处理器，可以把 YouTube、CodePen、Giscus 等应用嵌入书中。
+
+### 软硬一体与 HomeKit
+
+- **[homekit-devices](https://github.com/MR-Addict/homekit-devices)** — ESP32 HomeSpan 固件、Go / OpenWrt 家居服务与浏览器 BLE 配网页的集合，把风扇、台灯、红外遥控、温度传感器和主机唤醒接入 Apple 家庭。
+- **[pi-cam](https://github.com/MR-Addict/pi-cam)** — 树莓派本地视频监控：CSI 摄像头经 MediaMTX 采集并硬件 H.264 编码，提供 HomeKit 摄像头、多用户登录和内嵌 Web 界面。
+- **[WS2812-LED-Ping-Pong-Board](https://github.com/MR-Addict/WS2812-LED-Ping-Pong-Board)** — 135 颗乒乓球 + 135 颗彩灯 + 一块 ESP32，一个像素有乒乓球那么大的像素灯板。
+- 还有早期硬件作品：[homekit-wol](https://github.com/MR-Addict/homekit-wol)、[homekit-table-lamp](https://github.com/MR-Addict/homekit-table-lamp)、[Door-lock-system](https://github.com/MR-Addict/Door-lock-system)、[Pi-Pico-SSD1306-C-Library](https://github.com/MR-Addict/Pi-Pico-SSD1306-C-Library) 等。
+
+### 有趣的实验
+
+- **[profile-passport](https://github.com/MR-Addict/profile-passport)** — 我的数字工牌：C++ / WebAssembly 像素渲染、ESP32 固件、参数化 3D 外壳、macOS 工具与两部小短片。
+- **[pixshrink](https://github.com/MR-Addict/pixshrink)** — 基于 Rust 与 WebAssembly 的浏览器端图片压缩工具，支持批量压缩 JPEG / PNG / WebP、HEIC 转 JPEG 并打包下载。
+- **[punch-next](https://github.com/MR-Addict/punch-next)** — 给南京工业大学校大学生科协技术开发部做的值班笔记 Next.js 重构。
+- 早期社区作品：[Doc-Share](https://github.com/MR-Addict/Doc-Share)（电子组培训文档）与 [notes](https://github.com/MR-Addict/notes)（个人笔记）。
+
+## AI 编程用量
+
+<p align="center">
+  <a href="https://tokens.ci/zh-CN/u/MR-Addict">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://tokens.ci/api/embed/MR-Addict/svg?template=vitals&amp;theme=dark&amp;color=teal&amp;tokens=compact&amp;cost=compact&amp;rank=percent" />
+      <img width="520" alt="Cael 在 Tokens 的 AI 编程用量" src="https://tokens.ci/api/embed/MR-Addict/svg?template=vitals&amp;theme=light&amp;color=teal&amp;tokens=compact&amp;cost=compact&amp;rank=percent" />
+    </picture>
   </a>
-  <a href="mailto:MR-Addict@qq.com" target="_blank">
-    <img height="35" alt="gmail logo" src="https://img.shields.io/static/v1?message=Email&logo=gmail&label=&color=A084DC&logoColor=white&labelColor=&style=for-the-badge" />
-  </a>
-  <a href="https://mraddict.top" target="_blank">
-    <img height="35" alt="microsoft-outlook logo" src="https://img.shields.io/static/v1?message=Website&logo=microsoft-outlook&label=&color=7F167F&logoColor=white&labelColor=&style=for-the-badge" />
-  </a>
-</div>
+</p>
 
-<br/> -->
+## GitHub 数据
 
-I am a gradute student of Njtech University from Nanjing Jiangsu China.
+<p align="center">
+  <img width="880" alt="近三年 GitHub 贡献趋势" src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/charts/contributions.svg" />
+</p>
 
-I have a strong passion for technology and enjoy exploring new tools. Here's a little bit more about me:
+<p align="center">
+  <img width="880" alt="代表项目领域分布" src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/charts/domains.svg" />
+</p>
 
-- 🔭 I’m currently working on building my personal website and contributing to open source projects.
-- 🌱 I’m constantly learning frontend techonolgies and keeping improving my skills.
-- 👯 I’m looking to collaborate on any project that aligns with my interests and expertise.
-- 💼 I'm also writing some intersting projects, you can have a look on my pinned repositories.
-- 👋 Ask me about anything related to programming, technology, or video games.
-- 😄 You can reach me using above social badges links.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/snake/snake-dark.svg" />
+    <img alt="贪吃蛇吃掉了我的 GitHub 贡献图" src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/snake/snake.svg" />
+  </picture>
+</p>
 
-<!--
-# The story behind my username
+## 找到我
 
-You might be wondering about my GitHub username, **MR-Addict**. Haha, here’s the story behind it.
+- [数字工牌](https://mr-addict.github.io/profile-passport/)
+- [微境工坊 · MoteWorld](https://mote.cael.top)
+- [Email](mailto:MR-Addict@qq.com)
 
-When I first got into university, the seniors in [STAS](https://github.com/NJTUSTAS) — a club I joined and contributed to in next four years, introduced us to GitHub and told us to create an account. Back then, I knew nothing about coding or open source, and I had to come up with an English username. So, I based mine on my high school class monitor, **晓雨** (Xiaoyu), who had a big influence on me. Her name can be translated into "morning rain" in english and I shortened it to MR. Thus, my username just means a fan to Xiaoyu. Similar to [@dingyang666](https://github.com/dingyang666), one of those seniors who taught us about GitHub — reflects his respect(666, one of chinese internet slangs) for 丁洋 (Ding Yang).
-
-Looking back, those years flew by — three years of high school, four years of university. Now, I guess I’m supposed to be a mature adult? Maybe I am, maybe I’m not. Good things will be better when you put it longer util you reveal it.
-
-But life is about moving forward. I’m still figuring things out, finding new ways of life. So, I wanna spend more time with the one I love and been loved. That’s what really matters.
-
--->
-
-# Interesting diagrams
-
-Here are programming languages or tools I frequently used:
-
-<div>
-  <img height="30" width="42" alt="typescript logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-plain.svg" />
-  <img height="30" width="42" alt="python logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" />
-  <!-- <img height="30" width="42" alt="rust logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg" /> -->
-  <img height="30" width="42" alt="go logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original-wordmark.svg" />
-  <img height="30" width="42" alt="nextjs logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" />
-  <img height="30" width="42" alt="react logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" />
-  <img height="30" width="42" alt="svelte logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg" />
-  <img height="30" width="42" alt="mongodb logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" />
-  <img height="30" width="42" alt="docker logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" />
-  <img height="30" width="42" alt="raspberrypi logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg"/>
-  <img height="30" width="42" alt="arduino logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" />
-</div>
-
-##
-
-And here are some interesting grphs about my github activities:
-
-<!-- grph -->
-<div>
-  <div>
-    <img height="150" alt="stats graph" src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/profile-summary-card-output/tokyonight/2-most-commit-language.svg" />
-    <img height="150" alt="languages graph" src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/profile-summary-card-output/tokyonight/3-stats.svg" />
-  </div>
-  <img src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/profile-summary-card-output/tokyonight/0-profile-details.svg" alt="profile detail" />
-  <img src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/snake/github-contribution-grid-snake.svg" alt="Snake animation" />
-</div>
-
-##
-
-<!-- Disabled on 2025.4.1
-
-You can also have a look on my latest posts:
-
-[![post1](https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/posts/post1.svg)](https://playground.mraddict.vercel.app/api/blog/redirect?index=1)
-[![post2](https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/posts/post2.svg)](https://playground.mraddict.vercel.app/api/blog/redirect?index=2)
-[![post3](https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/posts/post3.svg)](https://playground.mraddict.vercel.app/api/blog/redirect?index=3)
-[![post4](https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/posts/post4.svg)](https://playground.mraddict.vercel.app/api/blog/redirect?index=4)
-
--->
-
-<!-- profile-3d-contrib -->
-
-<img src="https://raw.githubusercontent.com/MR-Addict/MR-Addict/build/profile-3d-contrib/profile-gitblock.svg" alt="profile-3d-contrib"/>
-
-##
-
-If you have any questions or just want to say hi, feel free to reach out.
-
-Have a great day!
+祝你今天愉快。
