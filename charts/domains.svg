@@ -1,0 +1,92 @@
+<svg width="880" height="364" viewBox="0 0 880 364" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="代表项目领域分布">
+  <style>
+  text { font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .n { font-family: "SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace; font-variant-numeric: tabular-nums; }
+  .bg { fill: #f3f8f5; }
+  .panel { fill: #ffffff; }
+  .border { stroke: #c6e0d4; }
+  .track { fill: #e6f1eb; }
+  .gridline { stroke: #d7e9e1; }
+  .text { fill: #0b2230; }
+  .muted { fill: #5d7b80; }
+  .mint { fill: #1b8f78; }
+  .mint-soft { fill: #8fd4bf; }
+  .coral { fill: #e4572e; }
+  .cream { fill: #c58a16; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #09141e; }
+    .panel { fill: #0e1d2c; }
+    .border { stroke: #244355; }
+    .track { fill: #142a3a; }
+    .gridline { stroke: #1c3648; }
+    .text { fill: #eef8f4; }
+    .muted { fill: #82a5a8; }
+    .mint { fill: #a6f7c9; }
+    .mint-soft { fill: #2b6b62; }
+    .coral { fill: #fc6741; }
+    .cream { fill: #ffd98a; }
+  }
+</style>
+  <rect x="6" y="6" width="868" height="352" rx="18" class="bg border" stroke-width="2" />
+
+  <rect x="40" y="33" width="8" height="8" class="mint" />
+  <rect x="50" y="33" width="8" height="8" class="coral" />
+  <rect x="40" y="43" width="8" height="8" class="cream" />
+  <rect x="50" y="43" width="8" height="8" class="mint" />
+  <text x="72" y="45" font-size="19" font-weight="800" class="text">代表项目领域分布</text>
+  <text x="72" y="66" font-size="11" class="muted">按项目方向人工归类 · 不按代码量统计</text>
+  <text x="840" y="45" text-anchor="end" font-size="12" class="muted">共 <tspan class="n mint" font-weight="800">24</tspan> 个代表项目</text>
+
+  <rect x="34" y="86" width="812" height="68" rx="14" class="panel border" stroke-width="1.5" />
+  <rect x="54" y="103" width="10" height="10" class="mint" />
+  <rect x="66" y="103" width="4" height="10" class="mint" opacity="0.45" />
+  <text x="82" y="114" font-size="16" font-weight="800" class="text">软硬一体 / 嵌入式</text>
+  <text x="82" y="135" font-size="11" class="muted">HomeKit 设备生态 · 树莓派本地监控 · 乒乓球像素灯板 等</text>
+  <rect x="486" y="113" width="14" height="14" rx="3" class="mint" />
+    <rect x="505" y="113" width="14" height="14" rx="3" class="mint" />
+    <rect x="524" y="113" width="14" height="14" rx="3" class="mint" />
+    <rect x="543" y="113" width="14" height="14" rx="3" class="mint" />
+    <rect x="562" y="113" width="14" height="14" rx="3" class="mint" />
+    <rect x="581" y="113" width="14" height="14" rx="3" class="mint" />
+    <rect x="600" y="113" width="14" height="14" rx="3" class="mint" />
+    <rect x="619" y="113" width="14" height="14" rx="3" class="mint" />
+    <rect x="638" y="113" width="14" height="14" rx="3" class="mint" />
+  <text x="828" y="125" text-anchor="end" font-size="26" font-weight="800" class="n mint">9</text>
+  <text x="828" y="142" text-anchor="end" font-size="10" class="muted">个项目</text>
+
+  <rect x="34" y="164" width="812" height="68" rx="14" class="panel border" stroke-width="1.5" />
+  <rect x="54" y="181" width="10" height="10" class="coral" />
+  <rect x="66" y="181" width="4" height="10" class="coral" opacity="0.45" />
+  <text x="82" y="192" font-size="16" font-weight="800" class="text">系统与开发工具</text>
+  <text x="82" y="213" font-size="11" class="muted">FeatherOCR 离线识别 · CardLens 证件 OCR SDK · AI Meter 额度监控 等</text>
+  <rect x="486" y="191" width="14" height="14" rx="3" class="coral" />
+    <rect x="505" y="191" width="14" height="14" rx="3" class="coral" />
+    <rect x="524" y="191" width="14" height="14" rx="3" class="coral" />
+    <rect x="543" y="191" width="14" height="14" rx="3" class="coral" />
+    <rect x="562" y="191" width="14" height="14" rx="3" class="coral" />
+    <rect x="581" y="191" width="14" height="14" rx="3" class="coral" />
+    <rect x="600" y="191" width="14" height="14" rx="3" class="coral" />
+    <rect x="619" y="191" width="14" height="14" rx="3" class="coral" />
+    <rect x="638" y="191" width="14" height="14" rx="3" class="track" />
+  <text x="828" y="203" text-anchor="end" font-size="26" font-weight="800" class="n coral">8</text>
+  <text x="828" y="220" text-anchor="end" font-size="10" class="muted">个项目</text>
+
+  <rect x="34" y="242" width="812" height="68" rx="14" class="panel border" stroke-width="1.5" />
+  <rect x="54" y="259" width="10" height="10" class="cream" />
+  <rect x="66" y="259" width="4" height="10" class="cream" opacity="0.45" />
+  <text x="82" y="270" font-size="16" font-weight="800" class="text">Web 与创意实验</text>
+  <text x="82" y="291" font-size="11" class="muted">数字工牌 · 值班笔记 · 个人笔记 等</text>
+  <rect x="486" y="269" width="14" height="14" rx="3" class="cream" />
+    <rect x="505" y="269" width="14" height="14" rx="3" class="cream" />
+    <rect x="524" y="269" width="14" height="14" rx="3" class="cream" />
+    <rect x="543" y="269" width="14" height="14" rx="3" class="cream" />
+    <rect x="562" y="269" width="14" height="14" rx="3" class="cream" />
+    <rect x="581" y="269" width="14" height="14" rx="3" class="cream" />
+    <rect x="600" y="269" width="14" height="14" rx="3" class="cream" />
+    <rect x="619" y="269" width="14" height="14" rx="3" class="track" />
+    <rect x="638" y="269" width="14" height="14" rx="3" class="track" />
+  <text x="828" y="281" text-anchor="end" font-size="26" font-weight="800" class="n cream">7</text>
+  <text x="828" y="298" text-anchor="end" font-size="10" class="muted">个项目</text>
+  <text x="40" y="340" font-size="11" class="muted">配置见 data/projects.json · 每日自动更新</text>
+  <text x="840" y="340" text-anchor="end" font-size="11" class="muted">Cael · @MR-Addict</text>
+</svg>

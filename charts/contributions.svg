@@ -1,0 +1,130 @@
+<svg width="880" height="336" viewBox="0 0 880 336" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="近三年 GitHub 贡献趋势">
+  <style>
+  text { font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .n { font-family: "SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace; font-variant-numeric: tabular-nums; }
+  .bg { fill: #f3f8f5; }
+  .panel { fill: #ffffff; }
+  .border { stroke: #c6e0d4; }
+  .track { fill: #e6f1eb; }
+  .gridline { stroke: #d7e9e1; }
+  .text { fill: #0b2230; }
+  .muted { fill: #5d7b80; }
+  .mint { fill: #1b8f78; }
+  .mint-soft { fill: #8fd4bf; }
+  .coral { fill: #e4572e; }
+  .cream { fill: #c58a16; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #09141e; }
+    .panel { fill: #0e1d2c; }
+    .border { stroke: #244355; }
+    .track { fill: #142a3a; }
+    .gridline { stroke: #1c3648; }
+    .text { fill: #eef8f4; }
+    .muted { fill: #82a5a8; }
+    .mint { fill: #a6f7c9; }
+    .mint-soft { fill: #2b6b62; }
+    .coral { fill: #fc6741; }
+    .cream { fill: #ffd98a; }
+  }
+</style>
+  <rect x="6" y="6" width="868" height="324" rx="18" class="bg border" stroke-width="2" />
+
+  <rect x="40" y="33" width="8" height="8" class="mint" />
+  <rect x="50" y="33" width="8" height="8" class="mint" />
+  <rect x="40" y="43" width="8" height="8" class="mint" />
+  <rect x="50" y="43" width="8" height="8" class="coral" />
+  <text x="72" y="45" font-size="19" font-weight="800" class="text">近三年 GitHub 贡献</text>
+  <text x="72" y="66" font-size="11" class="muted">2024 — 2026 · 每年 1 月 1 日至 12 月 31 日</text>
+  <text x="840" y="45" text-anchor="end" font-size="12" class="muted">三年合计 <tspan class="n mint" font-weight="800">5,642</tspan></text>
+
+  <rect x="34" y="88" width="486" height="204" rx="14" class="panel border" stroke-width="1.5" />
+  <rect x="538" y="88" width="308" height="204" rx="14" class="panel border" stroke-width="1.5" />
+
+  
+    <rect x="98" y="106" width="68" height="152" rx="8" class="track" />
+    <rect x="98" y="249" width="68" height="9" rx="2" class="mint-soft" />
+    <rect x="98" y="238" width="68" height="9" rx="2" class="mint-soft" />
+    <rect x="98" y="227" width="68" height="9" rx="2" class="mint-soft" />
+    <rect x="98" y="216" width="68" height="9" rx="2" class="mint-soft" />
+    <rect x="98" y="205" width="68" height="9" rx="2" class="mint-soft" />
+    <rect x="98" y="194" width="68" height="9" rx="2" class="mint-soft" />
+    <rect x="98" y="183" width="68" height="9" rx="2" class="mint-soft" />
+    <text x="132" y="173" text-anchor="middle" font-size="18" font-weight="800" class="n mint">1,305</text>
+    <text x="132" y="278" text-anchor="middle" font-size="13" font-weight="700" class="text n">2024</text>
+
+    <rect x="243" y="106" width="68" height="152" rx="8" class="track" />
+    <rect x="243" y="249" width="68" height="9" rx="2" class="mint" />
+    <rect x="243" y="238" width="68" height="9" rx="2" class="mint" />
+    <rect x="243" y="227" width="68" height="9" rx="2" class="mint" />
+    <rect x="243" y="216" width="68" height="9" rx="2" class="mint" />
+    <rect x="243" y="205" width="68" height="9" rx="2" class="mint" />
+    <rect x="243" y="194" width="68" height="9" rx="2" class="mint" />
+    <rect x="243" y="183" width="68" height="9" rx="2" class="mint" />
+    <rect x="243" y="172" width="68" height="9" rx="2" class="mint" />
+    <text x="277" y="162" text-anchor="middle" font-size="18" font-weight="800" class="n mint">1,598</text>
+    <text x="277" y="278" text-anchor="middle" font-size="13" font-weight="700" class="text n">2025</text>
+
+    <rect x="388" y="106" width="68" height="152" rx="8" class="track" />
+    <rect x="388" y="249" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="238" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="227" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="216" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="205" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="194" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="183" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="172" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="161" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="150" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="139" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="128" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="117" width="68" height="9" rx="2" class="coral" />
+    <rect x="388" y="106" width="68" height="9" rx="2" class="coral" />
+    <text x="422" y="96" text-anchor="middle" font-size="18" font-weight="800" class="n coral">2,739</text>
+    <text x="422" y="278" text-anchor="middle" font-size="13" font-weight="700" class="text n">2026</text>
+
+  <text x="556" y="114" font-size="12" font-weight="800" class="text">2026 月度贡献</text>
+  <text x="828" y="114" text-anchor="end" font-size="10" class="muted">峰值 9 月 · <tspan class="n">384</tspan> 次</text>
+  <line x1="556" y1="229" x2="828" y2="229" class="gridline" stroke-width="1" stroke-dasharray="2 5" />
+    <line x1="556" y1="200" x2="828" y2="200" class="gridline" stroke-width="1" stroke-dasharray="2 5" />
+    <line x1="556" y1="171" x2="828" y2="171" class="gridline" stroke-width="1" stroke-dasharray="2 5" />
+  <line x1="552" y1="258" x2="832" y2="258" class="gridline" stroke-width="1.5" />
+  
+    <rect x="560.8333333333334" y="178" width="13" height="80" rx="3" class="mint" />
+    <text x="567.3333333333334" y="276" text-anchor="middle" font-size="9" class="muted n">1</text>
+
+    <rect x="583.5" y="220" width="13" height="38" rx="3" class="mint" />
+    <text x="590" y="276" text-anchor="middle" font-size="9" class="muted n">2</text>
+
+    <rect x="606.1666666666667" y="192" width="13" height="66" rx="3" class="mint" />
+    <text x="612.6666666666667" y="276" text-anchor="middle" font-size="9" class="muted n">3</text>
+
+    <rect x="628.8333333333334" y="186" width="13" height="72" rx="3" class="mint" />
+    <text x="635.3333333333334" y="276" text-anchor="middle" font-size="9" class="muted n">4</text>
+
+    <rect x="651.5" y="208" width="13" height="50" rx="3" class="mint" />
+    <text x="658" y="276" text-anchor="middle" font-size="9" class="muted n">5</text>
+
+    <rect x="674.1666666666667" y="210" width="13" height="48" rx="3" class="mint" />
+    <text x="680.6666666666667" y="276" text-anchor="middle" font-size="9" class="muted n">6</text>
+
+    <rect x="696.8333333333334" y="252" width="13" height="6" rx="3" class="mint" />
+    <text x="703.3333333333334" y="276" text-anchor="middle" font-size="9" class="muted n">7</text>
+
+    <rect x="719.5000000000001" y="170" width="13" height="88" rx="3" class="mint" />
+    <text x="726.0000000000001" y="276" text-anchor="middle" font-size="9" class="muted n">8</text>
+
+    <rect x="742.1666666666667" y="142" width="13" height="116" rx="3" class="coral" /><text x="748.6666666666667" y="136" text-anchor="middle" font-size="10" font-weight="800" class="n coral">384</text>
+    <text x="748.6666666666667" y="276" text-anchor="middle" font-size="9" class="muted n">9</text>
+
+    <rect x="764.8333333333334" y="179" width="13" height="79" rx="3" class="mint" />
+    <text x="771.3333333333334" y="276" text-anchor="middle" font-size="9" class="muted n">10</text>
+
+    <rect x="787.5000000000001" y="160" width="13" height="98" rx="3" class="mint" />
+    <text x="794.0000000000001" y="276" text-anchor="middle" font-size="9" class="muted n">11</text>
+
+    <rect x="810.1666666666667" y="170" width="13" height="88" rx="3" class="mint" />
+    <text x="816.6666666666667" y="276" text-anchor="middle" font-size="9" class="muted n">12</text>
+
+  <text x="40" y="318" font-size="11" class="muted">Cael · @MR-Addict</text>
+  <text x="840" y="318" text-anchor="end" font-size="11" class="muted">2026 截至 12/26 · 每日自动更新</text>
+</svg>
