@@ -96,5 +96,5 @@ function studio(dark) {
 }
 
 for (const dark of [false,true]) {
-  writeFileSync(new URL(`../assets/workbench${dark?'-dark':''}.svg`,import.meta.url),studio(dark));
+  writeFileSync(new URL(`../assets/images/workbench${dark?'-dark':''}.svg`,import.meta.url),studio(dark));
 }
