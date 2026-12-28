@@ -15,20 +15,32 @@
 
 <br clear="right" />
 
-## <img src="./assets/monitor.svg" width="24" alt="" /> 软件
+## 我的工作台
 
-- [featherocr](https://github.com/MR-Addict/featherocr) — 一个文件就能离线识别单行字母和数字。
-- [cardlens-ocr](https://github.com/MR-Addict/cardlens-ocr) — 跨平台的离线证件识别 SDK。
-- [codex-meter](https://github.com/MR-Addict/codex-meter) — 在 Mac 菜单栏查看 AI 额度和重置时间。
-- [mdbook-repl](https://github.com/MR-Addict/mdbook-repl) — 在 mdBook 里直接运行示例代码。
-- [pixshrink](https://github.com/MR-Addict/pixshrink) — 在浏览器里批量压缩图片。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/workbench-dark.svg" />
+  <img width="960" src="./assets/workbench.svg" alt="像素工作台：点亮爱心的乒乓球屏、数字工牌、代码编辑器和桌角打盹的橘猫" />
+</picture>
 
-## <img src="./assets/board.svg" width="24" alt="" /> 硬件
-
-- [homekit-devices](https://github.com/MR-Addict/homekit-devices) — 用 ESP32 把风扇和台灯接入 Apple 家庭。
-- [pi-cam](https://github.com/MR-Addict/pi-cam) — 把树莓派变成 HomeKit 摄像头。
-- [乒乓球像素屏](https://github.com/MR-Addict/WS2812-LED-Ping-Pong-Board) — 135 个乒乓球，135 个像素。
-- [数字工牌](https://github.com/MR-Addict/profile-passport) — 从像素渲染到 ESP32 固件和 3D 打印外壳。
+<table>
+  <tr><th align="left" width="460">软件</th><th align="left" width="460">硬件</th></tr>
+  <tr>
+    <td><img align="left" src="./assets/ocr.svg" width="28" alt="" /> <a href="https://github.com/MR-Addict/featherocr">featherocr</a> · <a href="https://github.com/MR-Addict/cardlens-ocr">cardlens-ocr</a><br>离线识别字符和证件</td>
+    <td><img align="left" src="./assets/home.svg" width="28" alt="" /> <a href="https://github.com/MR-Addict/homekit-devices">homekit-devices</a><br>用 ESP32 控制风扇和台灯</td>
+  </tr>
+  <tr>
+    <td><img align="left" src="./assets/meter.svg" width="28" alt="" /> <a href="https://github.com/MR-Addict/codex-meter">codex-meter</a><br>在菜单栏看 AI 额度</td>
+    <td><img align="left" src="./assets/camera.svg" width="28" alt="" /> <a href="https://github.com/MR-Addict/pi-cam">pi-cam</a><br>用树莓派做 HomeKit 摄像头</td>
+  </tr>
+  <tr>
+    <td><img align="left" src="./assets/book.svg" width="28" alt="" /> <a href="https://github.com/MR-Addict/mdbook-repl">mdbook-repl</a><br>在书里运行示例代码</td>
+    <td><img align="left" src="./assets/led.svg" width="28" alt="" /> <a href="https://github.com/MR-Addict/WS2812-LED-Ping-Pong-Board">乒乓球像素屏</a><br>135 个乒乓球，135 个像素</td>
+  </tr>
+  <tr>
+    <td><img align="left" src="./assets/image.svg" width="28" alt="" /> <a href="https://github.com/MR-Addict/pixshrink">pixshrink</a><br>在浏览器里批量压缩图片</td>
+    <td><img align="left" src="./assets/badge.svg" width="28" alt="" /> <a href="https://github.com/MR-Addict/profile-passport">数字工牌</a><br>从像素画到固件和外壳</td>
+  </tr>
+</table>
 
 <details>
   <summary>给蛇喂点东西</summary>
