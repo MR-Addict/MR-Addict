@@ -8,200 +8,123 @@ const outDir = path.join(root, "build", "charts");
 const profileUser = process.env.PROFILE_USER || (process.env.GITHUB_REPOSITORY || "MR-Addict/MR-Addict").split("/")[0];
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
-const FONT = `"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif`;
-const MONO = `"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace`;
-
-const STYLE = `
-  text { font-family: ${FONT}; }
-  .n { font-family: ${MONO}; font-variant-numeric: tabular-nums; }
-  .bg { fill: #f3f8f5; }
-  .panel { fill: #ffffff; }
-  .border { stroke: #c6e0d4; }
-  .track { fill: #e6f1eb; }
-  .gridline { stroke: #d7e9e1; }
-  .text { fill: #0b2230; }
-  .muted { fill: #5d7b80; }
-  .mint { fill: #1b8f78; }
-  .mint-soft { fill: #8fd4bf; }
-  .coral { fill: #e4572e; }
-  .cream { fill: #c58a16; }
-  @media (prefers-color-scheme: dark) {
-    .bg { fill: #09141e; }
-    .panel { fill: #0e1d2c; }
-    .border { stroke: #244355; }
-    .track { fill: #142a3a; }
-    .gridline { stroke: #1c3648; }
-    .text { fill: #eef8f4; }
-    .muted { fill: #82a5a8; }
-    .mint { fill: #a6f7c9; }
-    .mint-soft { fill: #2b6b62; }
-    .coral { fill: #fc6741; }
-    .cream { fill: #ffd98a; }
-  }
-`;
-
 const fmt = new Intl.NumberFormat("en-US");
-const esc = (value) =>
-  String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[char]);
 
-function monthDay(date) {
-  return `${date.getUTCMonth() + 1}/${date.getUTCDate()}`;
+// Each character is a two-pixel tile. Keep the sprite anchored at its paws.
+const cat = [
+  "#.....#.....",
+  "##...##.....",
+  "#######.....",
+  "#o###o#.....",
+  "###w###.....",
+  ".#####......",
+  "..#ww##.....",
+  "..#ww###..##",
+  ".##ww###..#.",
+  ".##########.",
+];
+
+function renderCat(x, y, width) {
+  const colors = { "#": "#ed8444", o: "#182940", w: "#fff1ce" };
+  const flip = x > width - 24;
+  const origin = Math.max(0, Math.min(width - 24, (flip ? width - x : x) - 7));
+  const tiles = cat.flatMap((row, i) => [...row].map((tile, j) => tile === "." ? "" :
+    `<rect class="${tile === 'o' ? 'eye' : j >= 10 ? 'tail' : 'fur'}" x="${2 * j}" y="${2 * i}" width="2" height="2" fill="${colors[tile]}"/>`
+  ));
+  return `<g transform="translate(${flip ? width - origin : origin} ${y - 20}) scale(${flip ? -1 : 1} 1)">${tiles.join("")}</g>`;
 }
 
-function renderContributions({ user, years, updatedAt }) {
-  const W = 880;
-  const H = 336;
-  const outerX = 6;
-  const outerY = 6;
-  const outerW = W - 12;
-  const outerH = H - 12;
-  const baseline = 258;
-  const blockH = 9;
-  const blockGap = 2;
-  const blockCount = 14;
-  const barMaxH = blockCount * blockH + (blockCount - 1) * blockGap;
-  const topLimit = baseline - barMaxH;
-  const current = years[years.length - 1];
-  const maxYear = Math.max(...years.map((item) => item.total), 1);
+function renderContributions(years, dark) {
+  const span = 53 * 6;
+  const width = years.length * span;
+  const ground = 140;
+  const weeks = years.flatMap(item => item.weekly);
+  const peak = Math.max(...weeks);
+  const summit = weeks.indexOf(peak);
+  const orb = summit < weeks.length / 2 ? width - 118 : 118;
   const total = years.reduce((sum, item) => sum + item.total, 0);
-  const maxMonth = Math.max(...current.monthly, 1);
-  const peakMonth = current.monthly.indexOf(maxMonth);
-  const yearsLabel = `${years[0].year} — ${current.year}`;
-  const monthSlot = 272 / 12;
-  const monthBarW = 13;
-  const monthMaxH = 116;
-  const monthTop = baseline - monthMaxH;
 
-  const yearPalette = ["mint-soft", "mint", "coral"];
-  const bars = years
-    .map((item, index) => {
-      const cx = 132 + index * 145;
-      const tone = index === years.length - 1 ? "coral" : yearPalette[index % yearPalette.length];
-      const labelTone = index === years.length - 1 ? "coral" : "mint";
-      const blocks = Math.max(1, Math.round((item.total / maxYear) * blockCount));
-      const stackTop = baseline - (blocks * blockH + (blocks - 1) * blockGap);
-      const rects = [];
-      for (let i = 0; i < blocks; i += 1) {
-        const y = baseline - (i + 1) * blockH - i * blockGap;
-        rects.push(`<rect x="${cx - 34}" y="${y}" width="68" height="${blockH}" rx="2" class="${tone}" />`);
-      }
-      return `
-    <rect x="${cx - 34}" y="${topLimit}" width="68" height="${barMaxH}" rx="8" class="track" />
-    ${rects.join("\n    ")}
-    <text x="${cx}" y="${stackTop - 10}" text-anchor="middle" font-size="18" font-weight="800" class="n ${labelTone}">${fmt.format(item.total)}</text>
-    <text x="${cx}" y="278" text-anchor="middle" font-size="13" font-weight="700" class="text n">${item.year}</text>`;
-    })
-    .join("\n");
+  // Stable scenery: daily updates only change the buildings and the cat.
+  const hills = [0, 1].map(layer => {
+    let d = `M0 ${ground}`;
+    for (let x = 0; x < width; x += 6) {
+      const t = x + layer * 180;
+      const wave = 15 * Math.sin(t / 63) + 7 * Math.cos(t / 23) + 3 * Math.sin(t / 9);
+      d += `V${90 + layer * 22 + 3 * Math.round(wave / 3)}h6`;
+    }
+    return `<path class="ridge${layer}" d="${d}V${ground}Z"/>`;
+  });
+  const stars = Array.from({ length: 36 }, (_, i) => {
+    const x = (i * 137 + 31) % width;
+    const y = 9 + (i * 31 + i * i) % 57;
+    if (Math.abs(x - orb) < 30 || Math.abs(x - summit * 6) < 26) return "";
+    return `<path d="M${x} ${y}h2v2h-2Z${i % 5 ? "" : "m-3 0h8v2h-8Zm3-3h2v8h-2Z"}"/>`;
+  });
 
-  const monthlyBars = current.monthly
-    .map((value, index) => {
-      const x = 556 + index * monthSlot + (monthSlot - monthBarW) / 2;
-      const height = value > 0 ? Math.max(4, Math.round((value / maxMonth) * monthMaxH)) : 2;
-      const y = baseline - height;
-      const tone = index === peakMonth ? "coral" : "mint";
-      const peakLabel =
-        index === peakMonth && value > 0
-          ? `<text x="${x + monthBarW / 2}" y="${y - 6}" text-anchor="middle" font-size="10" font-weight="800" class="n coral">${fmt.format(value)}</text>`
-          : "";
-      return `
-    <rect x="${x}" y="${y}" width="${monthBarW}" height="${height}" rx="3" class="${tone}" />${peakLabel}
-    <text x="${x + monthBarW / 2}" y="276" text-anchor="middle" font-size="9" class="muted n">${index + 1}</text>`;
-    })
-    .join("\n");
-
-  const gridlines = [0.25, 0.5, 0.75]
-    .map((ratio) => {
-      const y = Math.round(baseline - ratio * 116);
-      return `<line x1="556" y1="${y}" x2="828" y2="${y}" class="gridline" stroke-width="1" stroke-dasharray="2 5" />`;
-    })
-    .join("\n    ");
-
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="近三年 GitHub 贡献趋势">
-  <style>${STYLE}</style>
-  <rect x="${outerX}" y="${outerY}" width="${outerW}" height="${outerH}" rx="18" class="bg border" stroke-width="2" />
-
-  <rect x="40" y="33" width="8" height="8" class="mint" />
-  <rect x="50" y="33" width="8" height="8" class="mint" />
-  <rect x="40" y="43" width="8" height="8" class="mint" />
-  <rect x="50" y="43" width="8" height="8" class="coral" />
-  <text x="72" y="45" font-size="19" font-weight="800" class="text">近三年 GitHub 贡献</text>
-  <text x="72" y="66" font-size="11" class="muted">${yearsLabel} · 每年 1 月 1 日至 12 月 31 日</text>
-  <text x="840" y="45" text-anchor="end" font-size="12" class="muted">三年合计 <tspan class="n mint" font-weight="800">${fmt.format(total)}</tspan></text>
-
-  <rect x="34" y="88" width="486" height="204" rx="14" class="panel border" stroke-width="1.5" />
-  <rect x="538" y="88" width="308" height="204" rx="14" class="panel border" stroke-width="1.5" />
-
-  ${bars}
-
-  <text x="556" y="114" font-size="12" font-weight="800" class="text">${current.year} 月度贡献</text>
-  <text x="828" y="114" text-anchor="end" font-size="10" class="muted">峰值 ${peakMonth + 1} 月 · <tspan class="n">${fmt.format(maxMonth)}</tspan> 次</text>
-  ${gridlines}
-  <line x1="552" y1="${baseline}" x2="832" y2="${baseline}" class="gridline" stroke-width="1.5" />
-  ${monthlyBars}
-
-  <text x="40" y="318" font-size="11" class="muted">Cael · @${esc(user)}</text>
-  <text x="840" y="318" text-anchor="end" font-size="11" class="muted">${current.year} 截至 ${monthDay(updatedAt)} · 每日自动更新</text>
-</svg>
-`;
-}
-
-function renderDomains(config, user) {
-  const W = 880;
-  const H = 364;
-  const outerX = 6;
-  const outerY = 6;
-  const outerW = W - 12;
-  const outerH = H - 12;
-  const categories = config.categories;
-  const totalProjects = categories.reduce((sum, category) => sum + category.projects.length, 0);
-  const maxCount = Math.max(...categories.map((category) => category.projects.length), 1);
-  const slotSize = 14;
-  const slotGap = 5;
-  const slotsStartX = 486;
-  const rowStartY = 86;
-  const rowH = 68;
-  const rowGap = 10;
-
-  const rows = categories
-    .map((category, index) => {
-      const y = rowStartY + index * (rowH + rowGap);
-      const count = category.projects.length;
-      const tone = category.tone;
-      const preview = category.projects
-        .slice(0, 3)
-        .map((project) => project.name)
-        .join(" · ");
-      const more = count > 3 ? " 等" : "";
-      const slots = Array.from({ length: maxCount }, (_, slot) => {
-        const x = slotsStartX + slot * (slotSize + slotGap);
-        return `<rect x="${x}" y="${y + 27}" width="${slotSize}" height="${slotSize}" rx="3" class="${slot < count ? tone : "track"}" />`;
-      }).join("\n    ");
-      return `
-  <rect x="34" y="${y}" width="812" height="${rowH}" rx="14" class="panel border" stroke-width="1.5" />
-  <rect x="54" y="${y + 17}" width="10" height="10" class="${tone}" />
-  <rect x="66" y="${y + 17}" width="4" height="10" class="${tone}" opacity="0.45" />
-  <text x="82" y="${y + 28}" font-size="16" font-weight="800" class="text">${esc(category.name)}</text>
-  <text x="82" y="${y + 49}" font-size="11" class="muted">${esc(preview + more)}</text>
-  ${slots}
-  <text x="828" y="${y + 39}" text-anchor="end" font-size="26" font-weight="800" class="n ${tone}">${count}</text>
-  <text x="828" y="${y + 56}" text-anchor="end" font-size="10" class="muted">个项目</text>`;
-    })
-    .join("\n");
-
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="代表项目领域分布">
-  <style>${STYLE}</style>
-  <rect x="${outerX}" y="${outerY}" width="${outerW}" height="${outerH}" rx="18" class="bg border" stroke-width="2" />
-
-  <rect x="40" y="33" width="8" height="8" class="mint" />
-  <rect x="50" y="33" width="8" height="8" class="coral" />
-  <rect x="40" y="43" width="8" height="8" class="cream" />
-  <rect x="50" y="43" width="8" height="8" class="mint" />
-  <text x="72" y="45" font-size="19" font-weight="800" class="text">${esc(config.title)}</text>
-  <text x="72" y="66" font-size="11" class="muted">按项目方向人工归类 · 不按代码量统计</text>
-  <text x="840" y="45" text-anchor="end" font-size="12" class="muted">共 <tspan class="n mint" font-weight="800">${totalProjects}</tspan> 个代表项目</text>
-${rows}
-  <text x="40" y="340" font-size="11" class="muted">配置见 data/projects.json · 每日自动更新</text>
-  <text x="840" y="340" text-anchor="end" font-size="11" class="muted">Cael · @${esc(user)}</text>
+  const clouds = [77, 305, 518, 708, 875].map((x, i) => {
+    if (Math.abs(x - orb) < 92 || Math.abs(x - summit * 6) < 70) return "";
+    return `<path transform="translate(${x} ${22 + i * 19 % 32})" fill="#fff" d="M-36 8h8V2h12v-8h6v-6H8v6h6V4h14v4h8v6h-72Z"/>`;
+  });
+  const windows = ["", "", ""];
+  let skyline = `M0 ${ground}`;
+  let roof = ground;
+  weeks.forEach((count, i) => {
+    // A square-root scale keeps quieter weeks visible next to large spikes.
+    const height = count ? 4 * Math.ceil(26 * Math.sqrt(count / peak)) : 0;
+    const y = ground - height;
+    if (i === summit) roof = y;
+    skyline += `V${y}h6`;
+    for (let floor = 1; floor < height / 4; floor++) {
+      const seed = (i * 37 + floor * 17 + i * floor * 13) % 41;
+      if (seed < 16) windows[seed < 2 ? 1 : seed < 4 ? 2 : 0] += `M${i * 6 + 2} ${ground - floor * 4}h2v2h-2Z`;
+    }
+  });
+  const labels = years.map(({year, total}, i) =>
+    `<text x="${span * (i + 0.5)}" y="168">${year} · <tspan>${fmt.format(total)}</tspan></text>`
+  );
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="180" viewBox="0 0 ${width} 180" role="img" aria-labelledby="title">
+  <title id="title">近三年 GitHub 贡献共 ${fmt.format(total)} 次，楼高表示每周贡献量</title>
+  <style>
+    text { font: 17px SFMono-Regular, Consolas, monospace; text-anchor: middle; fill: #596675; }
+    tspan { fill: #20384b; font-weight: 600; }
+    ${dark ? `
+      text { fill: #9baebf; }
+      tspan { fill: #e0f5ee; }
+      .sky { fill: #1c3454; }
+      .ridge0 { fill: #284765; }
+      .ridge1 { fill: #35627a; }
+      .city { fill: #091722; }
+    ` : `
+      .sky { fill: #ddf4ff; }
+      .ridge0 { fill: #b4e5e2; }
+      .ridge1 { fill: #74c2bc; }
+      .city { fill: #244860; }
+    `}
+    @keyframes pulse { to { opacity: .22; } }
+    @keyframes blink { 48%, 52% { fill: #ed8444; } }
+    @keyframes flick { 80%, 90% { transform: translateY(2px); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .stars path:nth-child(3n) { animation: pulse 2.8s ease-in-out infinite alternate; }
+      .stars path:nth-child(3n+1) { animation: pulse 4s -3s ease-in-out infinite alternate; }
+      .lights { animation: pulse 5s infinite alternate; }
+      .lights.late { animation-delay: -6s; }
+      .eye { animation: blink 5s steps(1) infinite; }
+      .tail { animation: flick 3s steps(1) infinite; }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <rect class="sky" width="${width}" height="142"/>
+    ${dark ? `<g class="stars" fill="#bddce9">${stars.join('')}</g>
+    <path fill="#fff0bd" transform="translate(${orb} 20)" d="M-4 0v4h-4v13h4v6h6v4h14v-4h4v6h-4v5h-6v4H-7v-4h-6v-5h-4v-6h-3V11h4V6h5V2h4V0Z"/>` : `${clouds.join('')}
+    <path fill="#ffbc57" transform="translate(${orb} 20)" d="M-8 0h16v3h6v5h3v5h3v14h-3v5h-3v5H8v3H-8v-3h-6v-5h-3v-5h-3V13h3V8h3V3h6Z"/>`}
+    ${hills.join("\n    ")}
+    <path class="city" d="${skyline}V${ground + 2}H0Z"/>
+    <path fill="#7de5cc" d="${windows[0]}"/>
+    <path class="lights" fill="#ffda88" d="${windows[1]}"/>
+    <path class="lights late" fill="#ffb779" d="${windows[2]}"/>
+    ${peak ? renderCat(summit * 6 + 3, roof, width) : ""}
+  </g>
+  ${labels.join("\n  ")}
 </svg>
 `;
 }
@@ -237,14 +160,17 @@ async function fetchContributions(user, years) {
   const calendarOwners = payload.data.user;
   return years.map((year, index) => {
     const calendar = calendarOwners[`y${index}`].contributionCalendar;
-    const monthly = Array(12).fill(0);
+    // Align Jan 1 across years, with a short last week at the end of December.
+    const weekly = Array(53).fill(0);
+    const start = Date.UTC(year, 0, 1);
     for (const week of calendar.weeks) {
       for (const day of week.contributionDays) {
-        const month = Number(day.date.slice(5, 7)) - 1;
-        if (month >= 0 && month < 12) monthly[month] += day.contributionCount;
+        if (!day.date.startsWith(`${year}-`)) continue;
+        const index = Math.floor((Date.parse(day.date) - start) / 604800000);
+        weekly[index] += day.contributionCount;
       }
     }
-    return { year, total: calendar.totalContributions, monthly };
+    return { year, total: calendar.totalContributions, weekly };
   });
 }
 
@@ -253,15 +179,13 @@ async function main() {
   const currentYear = now.getUTCFullYear();
   const years = [currentYear - 2, currentYear - 1, currentYear];
   const contributions = await fetchContributions(profileUser, years);
-  const config = JSON.parse(fs.readFileSync(path.join(root, "data", "projects.json"), "utf8"));
 
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(
-    path.join(outDir, "contributions.svg"),
-    renderContributions({ user: profileUser, years: contributions, updatedAt: now }),
-  );
-  fs.writeFileSync(path.join(outDir, "domains.svg"), renderDomains(config, profileUser));
-  console.log(`Generated charts in ${path.relative(root, outDir)} for @${profileUser}`);
+  for (const dark of [false, true]) {
+    const name = dark ? "contributions-dark.svg" : "contributions.svg";
+    fs.writeFileSync(path.join(outDir, name), renderContributions(contributions, dark));
+    console.log(`Generated ${name} for @${profileUser}`);
+  }
 }
 
 main().catch((error) => {

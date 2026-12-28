@@ -6,7 +6,6 @@ on:
       - main
     paths:
       - "scripts/**"
-      - "data/**"
       - ".github/workflows/update-profile.yml"
   schedule:
     - cron: "17 0 * * *"
@@ -31,7 +30,7 @@ jobs:
         with:
           node-version: 24
 
-      - name: Generate charts
+      - name: Generate contribution chart
         run: node scripts/generate-charts.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
