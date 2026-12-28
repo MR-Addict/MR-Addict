@@ -7,7 +7,7 @@
 
 # Hi, I'm Cael.
 
-在南京做软件开发。喜欢写代码，也喜欢焊板子。
+喜欢写代码，也喜欢焊板子。
 
 [数字工牌](https://mr-addict.github.io/profile-passport/) · [微境工坊](https://mote.cael.top)
 

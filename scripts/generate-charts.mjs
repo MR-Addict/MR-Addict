@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { palette, skyGradient } from './palette.mjs';
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -35,6 +36,7 @@ function renderCat(x, y, width) {
 }
 
 function renderContributions(years, dark) {
+  const colors = palette(dark);
   const span = 53 * 6;
   const width = years.length * span;
   const ground = 140;
@@ -87,19 +89,10 @@ function renderContributions(years, dark) {
   <style>
     text { font: 17px SFMono-Regular, Consolas, monospace; text-anchor: middle; fill: #596675; }
     tspan { fill: #20384b; font-weight: 600; }
-    ${dark ? `
-      text { fill: #9baebf; }
-      tspan { fill: #e0f5ee; }
-      .sky { fill: #1c3454; }
-      .ridge0 { fill: #284765; }
-      .ridge1 { fill: #35627a; }
-      .city { fill: #091722; }
-    ` : `
-      .sky { fill: #ddf4ff; }
-      .ridge0 { fill: #b4e5e2; }
-      .ridge1 { fill: #74c2bc; }
-      .city { fill: #244860; }
-    `}
+    ${dark ? 'text { fill: #adb4ce; } tspan { fill: #f2f3ff; }' : ''}
+    .ridge0 { fill: ${colors.far}; }
+    .ridge1 { fill: ${colors.near}; }
+    .city { fill: ${colors.city}; }
     @keyframes pulse { to { opacity: .22; } }
     @keyframes blink { 48%, 52% { fill: #ed8444; } }
     @keyframes flick { 80%, 90% { transform: translateY(2px); } }
@@ -112,14 +105,15 @@ function renderContributions(years, dark) {
       .tail { animation: flick 3s steps(1) infinite; }
     }
   </style>
+  ${skyGradient(dark)}
   <g shape-rendering="crispEdges">
-    <rect class="sky" width="${width}" height="142"/>
+    <rect fill="url(#sky)" width="${width}" height="142"/>
     ${dark ? `<g class="stars" fill="#bddce9">${stars.join('')}</g>
     <path fill="#fff0bd" transform="translate(${orb} 20)" d="M-4 0v4h-4v13h4v6h6v4h14v-4h4v6h-4v5h-6v4H-7v-4h-6v-5h-4v-6h-3V11h4V6h5V2h4V0Z"/>` : `${clouds.join('')}
     <path fill="#ffbc57" transform="translate(${orb} 20)" d="M-8 0h16v3h6v5h3v5h3v14h-3v5h-3v5H8v3H-8v-3h-6v-5h-3v-5h-3V13h3V8h3V3h6Z"/>`}
     ${hills.join("\n    ")}
     <path class="city" d="${skyline}V${ground + 2}H0Z"/>
-    <path fill="#7de5cc" d="${windows[0]}"/>
+    <path fill="${colors.windows}" d="${windows[0]}"/>
     <path class="lights" fill="#ffda88" d="${windows[1]}"/>
     <path class="lights late" fill="#ffb779" d="${windows[2]}"/>
     ${peak ? renderCat(summit * 6 + 3, roof, width) : ""}
